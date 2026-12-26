@@ -1,0 +1,4 @@
+output/
+*.db
+__pycache__/
+.env
