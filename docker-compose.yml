@@ -1,0 +1,9 @@
+services:
+  motivo:
+    build: .
+    restart: always
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN}
+      OWNER_IDS: ${OWNER_IDS:-}
+    volumes:
+      - ./data:/data
