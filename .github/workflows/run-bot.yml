@@ -1,0 +1,24 @@
+name: Run MOTIVO bot
+
+on:
+  workflow_dispatch:      # ручной запуск кнопкой Run workflow
+  schedule:               # авто-перезапуск каждые ~59 минут (лимит GitHub — 60 мин на job)
+    - cron: "*/59 * * * *"
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt imageio-ffmpeg
+      - name: Run bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          OWNER_IDS: ${{ secrets.OWNER_IDS }}
+        run: timeout 57m python main.py

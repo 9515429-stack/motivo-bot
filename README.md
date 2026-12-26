@@ -89,3 +89,19 @@ motivo_bot/
 - Часы публикаций — `PUBLISH_HOURS` в `bot/config.py`.
 - При желании можно подключить LLM-API вместо комбинаторики: замените функции
   `gen_*` в `content.py` на вызовы модели, интерфейс `ContentItem` сохранится.
+
+## ▶️ Запуск прямо на GitHub (бесплатно, без своего сервера)
+
+Репозиторий содержит workflow `.github/workflows/run-bot.yml`, который крутит бота на серверах GitHub Actions:
+
+1. **Settings → Secrets and variables → Actions → New repository secret**
+   - `BOT_TOKEN` = токен от @BotFather
+2. Push не нужен — workflow уже в репозитории. Откройте вкладку **Actions** → **Run MOTIVO bot** → **Run workflow**.
+3. GitHub запускает бота на 57 минут и автоматически перезапускает по cron каждые ~59 минут.
+
+⚠️ Ограничения бесплатного Actions: очередь запуска может добавлять задержку в несколько минут между перезапусками (polling подхватывает апдейты после reconnect), а приватные репозитории имеют 2000 минут/мес (~2700 часов на публичном — хватает на 24/7 с запасом). Для продакшена надёжнее Render/Railway/VPS (см. ниже Docker).
+
+### Docker (любой VPS / Render / Railway)
+```bash
+docker compose up -d --build   # BOT_TOKEN задать в .env
+```
